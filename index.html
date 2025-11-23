@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات الموبايلات</title>
+<style>
+  :root {
+    --bg-color: #f5f5f5;
+    --text-color: #333;
+    --card-bg: #fff;
+    --primary-color: #007bff;
+  }
+
+  [data-theme="dark"] {
+    --bg-color: #1e1e1e;
+    --text-color: #eee;
+    --card-bg: #2c2c2c;
+    --primary-color: #1e90ff;
+  }
+
+  body {
+    font-family: "Noto Kufi Arabic", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    transition: 0.3s;
+  }
+
+  header {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .theme-toggle {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+
+  .theme-toggle:hover {
+    opacity: 0.8;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .service-card h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+  }
+
+  .service-card ul {
+    padding-left: 20px;
+  }
+
+  .service-card ul li {
+    margin-bottom: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    margin-top: 40px;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>خدمات الموبايلات</h1>
+  <button class="theme-toggle" id="theme-toggle">تبديل الوضع الداكن</button>
+</header>
+
+<div class="container">
+  <div class="services">
+    
+    <div class="service-card">
+      <h2>🔧 صيانة الهواتف</h2>
+      <ul>
+        <li>تغيير شاشة</li>
+        <li>تغيير بطارية</li>
+        <li>صيانة البورد</li>
+        <li>صيانة الشحن</li>
+        <li>صيانة الشبكة</li>
+        <li>تغيير كاميرا</li>
+        <li>صيانة السماعات والمايك</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h2>🧩 برمجة وسوفتوير</h2>
+      <ul>
+        <li>فورمات بدون فقدان بيانات</li>
+        <li>تثبيت نظام (Firmware)</li>
+        <li>تحديثات النظام</li>
+        <li>حل مشاكل التهنيق والبطء</li>
+        <li>نقل البيانات بين الأجهزة</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h2>🔐 خدمات الحماية</h2>
+      <ul>
+        <li>فتح قفل الشاشة</li>
+        <li>استرجاع ملفات</li>
+        <li>حماية ضد الفيروسات</li>
+        <li>تشفير البيانات</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h2>🛒 قطع الغيار</h2>
+      <ul>
+        <li>شاشات أصلية وبديلة</li>
+        <li>بطاريات أصلية</li>
+        <li>جرابات وواقيات شاشة</li>
+        <li>شواحن أصلية</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h2>⚙️ خدمات إضافية</h2>
+      <ul>
+        <li>فحص الجهاز كامل</li>
+        <li>تنظيف الجهاز من الغبار</li>
+        <li>فحص صلاحية البطارية</li>
+        <li>صيانة سريعة خلال 30 دقيقة</li>
+        <li>شراء وبيع أجهزة مستعملة</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  جميع الحقوق محفوظة © 2025
+</footer>
+
+<script>
+  const toggleBtn = document.getElementById('theme-toggle');
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  if(currentTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  });
+</script>
+
+</body>
+</html>
